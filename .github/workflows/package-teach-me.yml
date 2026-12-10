@@ -1,0 +1,43 @@
+name: Package Teach me
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the tagged commit
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build distribution ZIP
+        id: bundle
+        shell: bash
+        run: |
+          test -f 'Teach me/plugin.json'
+          test -f 'HOW TO INSTALL.pdf'
+
+          staging=$(mktemp -d "$RUNNER_TEMP/teach-me.XXXXXX")
+          plugin_zip="$staging/Teach me.zip"
+          bundle="$staging/Teach-me-${GITHUB_REF_NAME}.zip"
+
+          git archive --format=zip --output="$plugin_zip" 'HEAD:Teach me'
+          python3 -m zipfile -c "$bundle" "$plugin_zip" 'HOW TO INSTALL.pdf'
+          printf 'path=%s\n' "$bundle" >> "$GITHUB_OUTPUT"
+
+      - name: Upload distribution ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.bundle.outputs.path }}
+          archive: false
+          if-no-files-found: error

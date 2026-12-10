@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dialogue-tutor",
+  "version": "1.3.5",
+  "description": "学習目的を最初に確認し、診断・段階的な解説・一問ずつの理解度確認・個別復習を行う対話型AI家庭教師。",
+  "author": {
+    "name": "長谷樹",
+    "email": "fivemtamago@gmail.com"
+  },
+  "keywords": [
+    "学習",
+    "宿題",
+    "試験対策",
+    "家庭教師",
+    "理解度チェック"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Teach me",
+        "shortDescription": "理解するまで対話で学ぶ家庭教師",
+        "longDescription": "宿題・試験対策・その他の目的を最初に確認。学力診断、適応型授業、操作可能な教材（対応環境）、理解度マップ、学習時間・形式の調整、模擬試験、復習計画に対応します。",
+        "developerName": "長谷樹",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "宿題です。2x＋5＝17 の最初の一手を教えて。",
+          "試験対策です。相似な三角形の見分け方を一問ずつ練習したい。",
+          "自主学習です。月の満ち欠けを図で理解したい。"
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}
